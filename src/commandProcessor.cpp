@@ -388,8 +388,11 @@ bool commandProcessor::processCommand(Command *c)
                 rb->getToken(token, DELIM);
                 tokenS = token;
                 if (!caseSensitive) tokenS.toUpperCase();
-                if      (tokenS == "TRUE")  *(bool *)c->pointer = true;
-                else if (tokenS == "FALSE") *(bool *)c->pointer = false;
+                // "1"/"0" accepted alongside TRUE/FALSE so callers that can
+                // only send numbers (e.g. a GAACE_Script cmd() call) can set
+                // a bool.  Exactly "1"/"0" -- anything else still NAKs.
+                if      (tokenS == "TRUE"  || tokenS == "1") *(bool *)c->pointer = true;
+                else if (tokenS == "FALSE" || tokenS == "0") *(bool *)c->pointer = false;
                 else return false;
                 sendACK();
             }

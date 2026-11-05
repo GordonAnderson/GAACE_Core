@@ -214,6 +214,23 @@ static void test_cmdprocessor_bool_true_false(void) {
   feedLine(cp, "SFLAG,FALSE\n");
   cp.processCommands();
   TEST_ASSERT_FALSE(flag);
+
+  // "1"/"0" are accepted too (lets numeric-only callers like GAACE_Script's
+  // cmd() set a bool)...
+  feedLine(cp, "SFLAG,1\n");
+  cp.processCommands();
+  TEST_ASSERT_TRUE(flag);
+
+  feedLine(cp, "SFLAG,0\n");
+  cp.processCommands();
+  TEST_ASSERT_FALSE(flag);
+
+  // ...but only exactly those -- other numbers still NAK and leave it alone.
+  ms.reset();
+  feedLine(cp, "SFLAG,2\n");
+  cp.processCommands();
+  TEST_ASSERT_EQUAL(0x15, ms.buf[0]);  // NAK
+  TEST_ASSERT_FALSE(flag);
 }
 
 static bool functionWasCalled = false;

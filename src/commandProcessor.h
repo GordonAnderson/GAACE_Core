@@ -78,7 +78,7 @@ enum CmdTypes
     CMDint,       ///< Pointer to an int
     CMDfloat,     ///< Pointer to a float
     CMDdouble,    ///< Pointer to a double
-    CMDbool,      ///< Pointer to a bool; accepts "TRUE" / "FALSE" strings
+    CMDbool,      ///< Pointer to a bool; accepts "TRUE" / "FALSE" (or "1" / "0"); replies TRUE/FALSE
     CMDbyte,      ///< Pointer to a uint8_t
     CMDfunction,  ///< Pointer to a void(*)(void) callback; called on match
     CMDna         ///< Placeholder / disabled entry

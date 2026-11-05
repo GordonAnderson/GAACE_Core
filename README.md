@@ -120,6 +120,22 @@ void loop() {
 See the API reference document above for the full set of modules, command
 table options, and the I2C/MIPS integration protocol.
 
+## Behavior changes
+
+Changes that alter how existing commands behave. Projects that pull
+`main` unpinned pick these up on their next library update.
+
+- **2026-11-05: bool commands also accept `1` / `0`.** `CMDbool` entries
+  and `threadCommands`' `STENA` now accept `1` and `0` as well as
+  `TRUE`/`FALSE` (exactly `1`/`0`; any other value still NAKs). Replies
+  are unchanged: getters still answer `TRUE`/`FALSE`. Why: a GAACE_Script
+  `cmd()` call can only send numbers, so before this a script couldn't
+  set a bool. Only commands built on `CMDbool`/`STENA` get this. A project
+  that parses `TRUE`/`FALSE` itself in a `CMDfunction` handler (the MIPS
+  firmware, for example) is not affected and keeps accepting only the
+  words, unless that project is updated too. The `stm32` branch doesn't
+  have this change yet.
+
 ## License
 
 This project is licensed under the GNU General Public License v3.0 — see

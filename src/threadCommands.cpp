@@ -331,7 +331,7 @@ static bool isSet(void)
 
 /**
  * GTENA,<name>            -> TRUE | FALSE
- * STENA,<name>,TRUE|FALSE -> enable or disable one thread
+ * STENA,<name>,TRUE|FALSE -> enable or disable one thread (1/0 also accepted)
  *
  * Re-enabling a thread that has been disabled for longer than its interval
  * leaves its cached next-run time in the past, so it fires once on the very
@@ -356,8 +356,9 @@ static void cmdEnable(void)
     char v[MAXTOKEN];
     if (!nextToken(v, MAXTOKEN)) { cp->sendNAK(ERR_ARG); return; }
 
-    if      (ieq(v, "TRUE"))  t->setEnabled(true);
-    else if (ieq(v, "FALSE")) t->setEnabled(false);
+    // "1"/"0" accepted alongside TRUE/FALSE, matching CMDbool.
+    if      (ieq(v, "TRUE")  || strcmp(v, "1") == 0) t->setEnabled(true);
+    else if (ieq(v, "FALSE") || strcmp(v, "0") == 0) t->setEnabled(false);
     else { cp->sendNAK(ERR_ARG); return; }
 
     cp->sendACK();
