@@ -33,7 +33,7 @@
  */
 
 #include <Arduino.h>       // Corrected case (Linux FS is case-sensitive)
-#include "ringBuffer.h"
+#include "RingBuffer.h"
 #include "charAllocate.h"
 
 // ---------------------------------------------------------------------------
