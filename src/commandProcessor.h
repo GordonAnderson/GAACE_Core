@@ -295,6 +295,14 @@ public:
      */
     void sendNAK(int errNum = ERR_ARG);
 
+    /**
+     * @brief Error code from the most recent sendNAK (0 if none since boot).
+     *
+     * Not cleared by later commands, so a host can send GERR after a NAK
+     * to find out why it was refused.
+     */
+    int getError(void) const { return error; }
+
     // -----------------------------------------------------------------------
     // Accessors
     // -----------------------------------------------------------------------
